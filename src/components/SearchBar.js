@@ -23,7 +23,7 @@ class SearchBar extends Component {
 						onChange={event => this.handleInputChange(event.target.value)}
 						value={this.state.searchTerm}
 					/>
-					<Button variant='outline-success' onClick={searchTerm => this.handleClick(searchTerm)}>
+					<Button variant='outline-success' onClick={searchTerm => this.handleClick()}>
 						Buscar
 					</Button>
 				</Form>
@@ -37,9 +37,9 @@ class SearchBar extends Component {
 		});
 	}
 
-	handleClick(term) {
-		console.log('Buscando...', term);
-		this.props.onSearchTermChange(term);
+	handleClick() {
+		console.log('Buscando...', this.state.searchTerm);
+		this.props.onSearchTermChange(this.state.searchTerm);
 	}
 }
 

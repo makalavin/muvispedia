@@ -11,7 +11,7 @@ import Nav from 'react-bootstrap/Nav';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 
 const API_KEY = '6fa4610f';
-const API_URL = `http://www.omdbapi.com/?apikey=${API_KEY}&`;
+const API_URL = `http://www.omdbapi.com/?apikey=${API_KEY}`;
 const SEARCH = 's';
 const TITLE = 't';
 const MOVIE_ID = 'i';
@@ -50,11 +50,7 @@ function NavBar() {
 class App extends Component {
 	constructor(props) {
 		super(props);
-		//this.handleInputChange = this.handleInputChange.bind(this);
-		//this.handleClick = this.handleClick.bind(this);
 		this.state = { searchResults: [], isLoading: true };
-      
-      // this.getSearchResults(API_URL, SEARCH, 'guardian');
    }
    
    getSearchResults = async (url, method, searchTerm) => {
