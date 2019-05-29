@@ -1,7 +1,8 @@
-import React, { Component } from 'react';
+import React, { Component, Fragment } from 'react';
 import './App.css';
 
-import SearchBar from './components/SearchBar';
+import SearchBar from './components/SearchBar/SearchBar';
+import MovieListItem from './components/MovieListItem/MovieListItem';
 // Temp
 import './data.json';
 
@@ -10,6 +11,9 @@ import Navbar from 'react-bootstrap/Navbar';
 import Nav from 'react-bootstrap/Nav';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 
+//MovieList
+import CardDeck from 'react-bootstrap/CardDeck';
+
 const API_KEY = '6fa4610f';
 const API_URL = `http://www.omdbapi.com/?apikey=${API_KEY}`;
 const SEARCH = 's';
@@ -17,11 +21,11 @@ const TITLE = 't';
 const MOVIE_ID = 'i';
 const TYPE_MOVIE = 'type=movie';
 
-function Background(props) {
+const Background = props => {
 	return <div className='background'>{props.children}</div>;
-}
+};
 
-function NavBar() {
+const NavBar = () => {
 	return (
 		<Navbar variant='dark' bg='dark' expand='lg' fixed='top' className='navbar'>
 			<Navbar.Brand href='#home'>muvispedia</Navbar.Brand>
@@ -45,35 +49,72 @@ function NavBar() {
 			</Navbar.Collapse>
 		</Navbar>
 	);
-}
+};
+
+const MovieList = props => {
+	return (
+		<div>
+			Mostrando resultados de búsqueda
+         <CardDeck className='movieList'>{props.children}</CardDeck>
+		</div>
+	);
+};
 
 class App extends Component {
 	constructor(props) {
 		super(props);
-		this.state = { searchResults: [], isLoading: true };
-   }
-   
-   getSearchResults = async (url, method, searchTerm) => {
-      try {
-         let response = await fetch(`${url}&${method}=${searchTerm}&${TYPE_MOVIE}&page=1`);
-         let data = await response.json();
-         this.setState({ searchResults: data, isLoading: false });
-         console.log('estado nuevo', data);
-      } catch (error) {
-         this.setState({
-            isLoading: false,
-            error
-         });
-         console.log('Error!', error);
-      }
-   };
+		this.state = { searchResults: [], isLoading: null, error: null };
+	}
+
+	getSearchResults = async (url, method, searchTerm) => {
+		this.setState({ isLoading: true });
+		try {
+			let response = await fetch(`${url}&${method}=${searchTerm}&${TYPE_MOVIE}&page=1`);
+			let data = await response.json();
+			this.setState({ searchResults: data.Search, isLoading: false });
+			console.log('estado App:', this.state);
+		} catch (error) {
+			this.setState({
+				isLoading: false,
+				error: error
+			});
+			console.log('Error!', error);
+		}
+	};
 
 	render() {
+		const { isLoading, searchResults, error } = this.state;
 		return (
 			<Background>
 				<NavBar />
 				<main>
-					<SearchBar onSearchTermChange={term => this.getSearchResults(API_URL, SEARCH, term)} />
+					<section id='search'>
+						<SearchBar
+							onSearchTermChange={term => this.getSearchResults(API_URL, SEARCH, term)}
+						/>
+					</section>
+					<section id='displayResults'>
+						<Fragment>
+							{error ? (
+								<div className='errorMsg'>
+									<p>
+										Ha ocurrido un error, por favor <br />
+										inténtelo más tarde.
+									</p>
+								</div>
+							) : null}
+
+							{!isLoading ? (
+								<MovieList>
+									<MovieListItem movieList={searchResults} />
+								</MovieList>
+							) : (
+								<div className='loading'>
+									<p>Cargando resultados...</p>
+								</div>
+							)}
+						</Fragment>
+					</section>
 				</main>
 			</Background>
 		);

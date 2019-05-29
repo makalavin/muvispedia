@@ -1,0 +1,13 @@
+.card {
+	width: 80vw;
+}
+
+.cardBody {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.cardImg {
+	flex-basis: 30%;
+}
