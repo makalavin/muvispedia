@@ -24,7 +24,13 @@ const Background = props => {
 
 const NavBar = () => {
 	return (
-		<Navbar variant='dark' bg='dark' expand='lg' fixed='top' className='navbar'>
+		<Navbar
+			variant='dark'
+			bg='dark'
+			expand='lg'
+			fixed='top'
+			className='navbar'
+		>
 			<Navbar.Brand href='#home'>muvispedia</Navbar.Brand>
 			<Navbar.Toggle aria-controls='basic-navbar-nav' />
 			<Navbar.Collapse id='basic-navbar-nav'>
@@ -32,11 +38,19 @@ const NavBar = () => {
 					<Nav.Link href='#home'>Home</Nav.Link>
 					<Nav.Link href='#link'>Link</Nav.Link>
 					<NavDropdown title='Dropdown' id='basic-nav-dropdown'>
-						<NavDropdown.Item href='#action/3.1'>Action</NavDropdown.Item>
-						<NavDropdown.Item href='#action/3.2'>Another action</NavDropdown.Item>
-						<NavDropdown.Item href='#action/3.3'>Something</NavDropdown.Item>
+						<NavDropdown.Item href='#action/3.1'>
+							Action
+						</NavDropdown.Item>
+						<NavDropdown.Item href='#action/3.2'>
+							Another action
+						</NavDropdown.Item>
+						<NavDropdown.Item href='#action/3.3'>
+							Something
+						</NavDropdown.Item>
 						<NavDropdown.Divider />
-						<NavDropdown.Item href='#action/3.4'>Separated link</NavDropdown.Item>
+						<NavDropdown.Item href='#action/3.4'>
+							Separated link
+						</NavDropdown.Item>
 					</NavDropdown>
 				</Nav>
 				{/*<Form inline>
@@ -60,16 +74,20 @@ class App extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
+			searchTerm: '',
 			searchResults: [],
 			selectedMovie: '',
+			isLoading: false,
 			error: null
 		};
 	}
 
 	getSearchResults = async (url, method, searchTerm) => {
-		this.setState({ isLoading: true });
+		this.setState({ isLoading: true, searchTerm: searchTerm });
 		try {
-			let response = await fetch(`${url}&${method}=${searchTerm}&${TYPE_MOVIE}&page=1`);
+			let response = await fetch(
+				`${url}&${method}=${searchTerm}&${TYPE_MOVIE}&page=1`
+			);
 			let data = await response.json();
 			this.setState({ searchResults: data.Search, isLoading: false });
 			console.log('estado App:', this.state);
@@ -85,39 +103,30 @@ class App extends Component {
 	// onMovieSelect={selectedMovie => {this.setState({ selectedMovie });}}
 
 	render() {
-		const { isLoading, searchResults, error, selectedMovie } = this.state;
+		const { isLoading, searchTerm, searchResults, error } = this.state;
 		return (
 			<Background>
 				<NavBar />
 				<main>
+					<section id='welcome'>
+						<h2>Busca tus películas favoritas!</h2>
+					</section>
 					<section id='search'>
 						<SearchBar
-							onSearchTermChange={term => this.getSearchResults(API_URL, SEARCH, term)}
+							onSearchTermChange={term =>
+								this.getSearchResults(API_URL, SEARCH, term)
+							}
 						/>
 					</section>
 					<section id='displayResults'>
-						<Fragment>
-							{error ? (
-								<div className='errorMsg'>
-									<p>
-										Ha ocurrido un error, por favor <br />
-										inténtelo más tarde.
-									</p>
-								</div>
-							) : null}
-
-							{!isLoading ? (
-								<MovieList movieList={searchResults}>
-									{/*<MovieListItem movieList={searchResults} />*/}
-								</MovieList>
-							) : (
-								<div className='loading'>
-									<p>Cargando resultados...</p>
-								</div>
-							)}
-						</Fragment>
-						{/*<MovieDetails />*/}
+						<MovieList
+							movieList={searchResults}
+							isLoading={isLoading}
+							error={error}
+							searchTerm={searchTerm}
+						/>
 					</section>
+					{/*<MovieDetails />*/}
 				</main>
 			</Background>
 		);

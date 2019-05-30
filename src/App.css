@@ -24,6 +24,12 @@ main {
 	justify-content: flex-start;
 }
 
+#welcome {
+	color: #fff;
+	text-align: center;
+	padding: 3rem 0;
+}
+
 #displayResults {
 	padding: 2rem 0;
 }
