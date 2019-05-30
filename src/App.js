@@ -1,18 +1,15 @@
 import React, { Component, Fragment } from 'react';
 import './App.css';
-
+// Components
 import SearchBar from './components/SearchBar/SearchBar';
-import MovieListItem from './components/MovieListItem/MovieListItem';
-// Temp
-import './data.json';
+import MovieList from './components/MovieList/MovieList';
+// import MovieListItem from './components/MovieListItem/MovieListItem';
+import MovieDetails from './components/MovieDetails/MovieDetails';
 
 // NavBar
 import Navbar from 'react-bootstrap/Navbar';
 import Nav from 'react-bootstrap/Nav';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-
-//MovieList
-import CardDeck from 'react-bootstrap/CardDeck';
 
 const API_KEY = '6fa4610f';
 const API_URL = `http://www.omdbapi.com/?apikey=${API_KEY}`;
@@ -51,19 +48,22 @@ const NavBar = () => {
 	);
 };
 
-const MovieList = props => {
+/*const MovieList = props => {
 	return (
 		<div>
-			Mostrando resultados de búsqueda
-         <CardDeck className='movieList'>{props.children}</CardDeck>
+			<CardDeck className='movieList'>{props.children}</CardDeck>
 		</div>
 	);
-};
+};*/
 
 class App extends Component {
 	constructor(props) {
 		super(props);
-		this.state = { searchResults: [], isLoading: null, error: null };
+		this.state = {
+			searchResults: [],
+			selectedMovie: '',
+			error: null
+		};
 	}
 
 	getSearchResults = async (url, method, searchTerm) => {
@@ -82,8 +82,10 @@ class App extends Component {
 		}
 	};
 
+	// onMovieSelect={selectedMovie => {this.setState({ selectedMovie });}}
+
 	render() {
-		const { isLoading, searchResults, error } = this.state;
+		const { isLoading, searchResults, error, selectedMovie } = this.state;
 		return (
 			<Background>
 				<NavBar />
@@ -105,8 +107,8 @@ class App extends Component {
 							) : null}
 
 							{!isLoading ? (
-								<MovieList>
-									<MovieListItem movieList={searchResults} />
+								<MovieList movieList={searchResults}>
+									{/*<MovieListItem movieList={searchResults} />*/}
 								</MovieList>
 							) : (
 								<div className='loading'>
@@ -114,6 +116,7 @@ class App extends Component {
 								</div>
 							)}
 						</Fragment>
+						{/*<MovieDetails />*/}
 					</section>
 				</main>
 			</Background>
