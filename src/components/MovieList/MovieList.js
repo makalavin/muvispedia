@@ -6,7 +6,7 @@ import Card from 'react-bootstrap/Card';
 import MovieListItem from './../MovieListItem/MovieListItem';
 
 const MovieList = props => {
-	const { isLoading, searchTerm, error, movieList, onMovieSelect } = props;
+	const { isLoading, searchTerm, error, movieList, onMovieSelect, onSelectedMovieClick } = props;
 	return (
 		<div>
 			<CardDeck className='movieList'>
@@ -29,6 +29,7 @@ const MovieList = props => {
 												key={imdbID}
 												movie={movie}
 												isLoading={isLoading}
+												onSelectedMovieClick={onSelectedMovieClick}
 											/>
 										);
 								  })

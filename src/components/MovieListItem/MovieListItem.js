@@ -8,10 +8,11 @@ import Image from 'react-bootstrap/Image';
 class MovieListItem extends Component {
 	constructor(props) {
 		super(props);
+		this.handleClick = this.handleClick.bind(this);
 		this.state = {
 			isLoading: props.isLoading,
-			//movieList: props.movieList
-			movie: props.movie
+			movie: props.movie,
+			movieId: ''
 		};
 	}
 
@@ -25,7 +26,7 @@ class MovieListItem extends Component {
 						<p>Cargando resultados...</p>
 					</div>
 				) : (
-					<Card className='card' key={imdbID}>
+					<Card className='card' key={imdbID} onClick={event => this.handleMovieSelection((event.target.value))}>
 						<Card.Body className='cardBody'>
 							<div>
 								<Card.Title>{Title}</Card.Title>
@@ -43,7 +44,17 @@ class MovieListItem extends Component {
 		);
 	}
 
-	handleClick() {}
+	handleMovieSelection(key) {
+		this.setState({
+			movieId: key
+		});
+		this.handleClick();
+	}
+
+	handleClick() {
+		console.log('Buscando...', this.state.movieId);
+		this.props.onSelectedMovieClick(this.state.movieId);
+	}
 }
 
 export default MovieListItem;

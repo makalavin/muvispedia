@@ -4,17 +4,15 @@ import './MovieDetails.css';
 class MovieDetails extends Component {
 	constructor(props) {
 		super(props);
-		this.state = { 
-			movieToDisplay: props.movieToDisplay
+		this.state = {
+			movieToDisplay: props.movieToDisplay,
+			movieDetails: props.movieDetails
 		};
 	}
 
 	render() {
-		return (
-			<div>
-				somos el detalle
-			</div>
-		);
+		const { movieDetails } = this.state;
+		return <div>movieDetails</div>;
 	}
 }
 

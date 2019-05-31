@@ -19,8 +19,6 @@ const Background = props => {
 	return <div className='background'>{props.children}</div>;
 };
 
-
-
 class App extends Component {
 	constructor(props) {
 		super(props);
@@ -28,6 +26,7 @@ class App extends Component {
 			searchTerm: '',
 			searchResults: null,
 			selectedMovie: '',
+			movieDetails: '',
 			isLoading: false,
 			error: null
 		};
@@ -56,7 +55,7 @@ class App extends Component {
 	//}}
 
 	render() {
-		const { isLoading, searchTerm, searchResults, error, selectedMovie } = this.state;
+		const { isLoading, searchTerm, searchResults, error, selectedMovie, movieDetails } = this.state;
 		return (
 			<Background>
 				<NavBar />
@@ -79,7 +78,13 @@ class App extends Component {
 					</Fragment>
 
 					<Fragment>
-						{searchResults !== null && selectedMovie !== '' ? <MovieDetails movieToDisplay={'tt3896198'} /> : null}
+						{searchResults !== null && selectedMovie !== '' ? (
+							<MovieDetails
+								movieToDisplay={'tt3896198'}
+								movieDetails={movieDetails}
+								onSelectedMovieClick={movieId => this.getSearchResults(MOVIE_ID, movieId)}
+							/>
+						) : null}
 					</Fragment>
 				</main>
 			</Background>
