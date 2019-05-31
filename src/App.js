@@ -2,14 +2,10 @@ import React, { Component, Fragment } from 'react';
 import './App.css';
 // Components
 import SearchBar from './components/SearchBar/SearchBar';
+import NavBar from './components/NavBar/NavBar';
 import MovieList from './components/MovieList/MovieList';
 // import MovieListItem from './components/MovieListItem/MovieListItem';
 import MovieDetails from './components/MovieDetails/MovieDetails';
-
-// NavBar
-import Navbar from 'react-bootstrap/Navbar';
-import Nav from 'react-bootstrap/Nav';
-import NavDropdown from 'react-bootstrap/NavDropdown';
 
 const API_KEY = '6fa4610f';
 const API_URL = 'http://www.omdbapi.com/';
@@ -23,52 +19,14 @@ const Background = props => {
 	return <div className='background'>{props.children}</div>;
 };
 
-const NavBar = () => {
-	return (
-		<Navbar
-			variant='dark'
-			bg='dark'
-			expand='lg'
-			fixed='top'
-			className='navbar'
-		>
-			<Navbar.Brand href='#home'>muvispedia</Navbar.Brand>
-			<Navbar.Toggle aria-controls='basic-navbar-nav' />
-			<Navbar.Collapse id='basic-navbar-nav'>
-				<Nav className='mr-auto'>
-					<Nav.Link href='#home'>Home</Nav.Link>
-					<Nav.Link href='#link'>Link</Nav.Link>
-					<NavDropdown title='Dropdown' id='basic-nav-dropdown'>
-						<NavDropdown.Item href='#action/3.1'>
-							Action
-						</NavDropdown.Item>
-						<NavDropdown.Item href='#action/3.2'>
-							Another action
-						</NavDropdown.Item>
-						<NavDropdown.Item href='#action/3.3'>
-							Something
-						</NavDropdown.Item>
-						<NavDropdown.Divider />
-						<NavDropdown.Item href='#action/3.4'>
-							Separated link
-						</NavDropdown.Item>
-					</NavDropdown>
-				</Nav>
-				{/*<Form inline>
-					<FormControl type='text' placeholder='Título' className='mr-sm-2' />
-					<Button variant='outline-success'>Buscar</Button>
-				</Form>*/}
-			</Navbar.Collapse>
-		</Navbar>
-	);
-};
+
 
 class App extends Component {
 	constructor(props) {
 		super(props);
 		this.state = {
 			searchTerm: '',
-			searchResults: [],
+			searchResults: null,
 			selectedMovie: '',
 			isLoading: false,
 			error: null
@@ -98,7 +56,7 @@ class App extends Component {
 	//}}
 
 	render() {
-		const { isLoading, searchTerm, searchResults, error } = this.state;
+		const { isLoading, searchTerm, searchResults, error, selectedMovie } = this.state;
 		return (
 			<Background>
 				<NavBar />
@@ -107,21 +65,22 @@ class App extends Component {
 						<h2>Busca tus películas favoritas!</h2>
 					</section>
 					<section id='search'>
-						<SearchBar
-							onSearchTermChange={term =>
-								this.getSearchResults(SEARCH, term)
-							}
-						/>
+						<SearchBar onSearchTermChange={term => this.getSearchResults(SEARCH, term)} />
 					</section>
-					<section id='displayResults'>
-						<MovieList
-							movieList={searchResults}
-							isLoading={isLoading}
-							error={error}
-							searchTerm={searchTerm}
-						/>
-					</section>
-					{/*<MovieDetails />*/}
+					<Fragment>
+						<section id='displayResults'>
+							<MovieList
+								movieList={searchResults}
+								isLoading={isLoading}
+								error={error}
+								searchTerm={searchTerm}
+							/>
+						</section>
+					</Fragment>
+
+					<Fragment>
+						{searchResults !== null && selectedMovie !== '' ? <MovieDetails movieToDisplay={'tt3896198'} /> : null}
+					</Fragment>
 				</main>
 			</Background>
 		);

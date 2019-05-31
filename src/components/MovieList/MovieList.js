@@ -6,13 +6,7 @@ import Card from 'react-bootstrap/Card';
 import MovieListItem from './../MovieListItem/MovieListItem';
 
 const MovieList = props => {
-	const {
-		isLoading,
-		searchTerm,
-		error,
-		searchResults,
-		onMovieSelect
-	} = props;
+	const { isLoading, searchTerm, error, movieList, onMovieSelect } = props;
 	return (
 		<div>
 			<CardDeck className='movieList'>
@@ -25,17 +19,21 @@ const MovieList = props => {
 							</p>
 						</div>
 					) : (
-						props.movieList.map(movie => {
-							const { imdbID } = movie;
-							return (
-								<MovieListItem
-									onMovieSelect={onMovieSelect}
-									key={imdbID}
-									movie={movie}
-									isLoading={isLoading}
-								/>
-							);
-						})
+						<Fragment>
+							{movieList !== null
+								? props.movieList.map(movie => {
+										const { imdbID } = movie;
+										return (
+											<MovieListItem
+												onMovieSelect={onMovieSelect}
+												key={imdbID}
+												movie={movie}
+												isLoading={isLoading}
+											/>
+										);
+								  })
+								: null}
+						</Fragment>
 					)}
 				</Fragment>
 			</CardDeck>

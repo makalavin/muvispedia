@@ -14,7 +14,7 @@ main {
 	flex-direction: column;
 	align-items: center;
 	justify-content: flex-start;
-	padding: 5rem 1rem;
+	padding: 5rem 1rem 3rem;
 }
 
 #search {
@@ -31,7 +31,10 @@ main {
 }
 
 #displayResults {
-	padding: 2rem 0;
+	margin: 2rem 0 0;
+	max-height: 40vh;
+	width: 85vw;
+	overflow: scroll;
 }
 
 /* Navbar */

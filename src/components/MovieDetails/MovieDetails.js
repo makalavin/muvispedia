@@ -1,24 +1,20 @@
-import React from 'react';
+import React, { Component } from 'react';
 import './MovieDetails.css';
 
-class MovieDetails extends React.Component {
+class MovieDetails extends Component {
 	constructor(props) {
 		super(props);
-		this.state = {
-			details: props.details
+		this.state = { 
+			movieToDisplay: props.movieToDisplay
 		};
 	}
 
 	render() {
-		const { details } = this.state;
-		return details;
-		/*return details.map(item => {
-			console.log(item);
-			//const { Title, Year, Genre, Director, Actors, Plot, Poster, Ratings, imdbID } = item;
-			return (
-				Title, Year, Genre, Director, Actors, Plot, Poster, Ratings, imdbID
-			);
-		});*/
+		return (
+			<div>
+				somos el detalle
+			</div>
+		);
 	}
 }
 
