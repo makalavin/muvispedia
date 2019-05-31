@@ -1,0 +1,11 @@
+/* MENSAJE ERROR */
+.errorMsg {
+	width: 100%;
+	height: 100%;
+	font-size: 1.3rem;
+}
+.errorMsg p {
+	text-align: center;
+	width: 100%;
+	color: #fffb00;
+}

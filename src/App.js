@@ -12,7 +12,8 @@ import Nav from 'react-bootstrap/Nav';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 
 const API_KEY = '6fa4610f';
-const API_URL = `http://www.omdbapi.com/?apikey=${API_KEY}`;
+const API_URL = 'http://www.omdbapi.com/';
+//const CORS_TRICK = 'https://cors-anywhere.herokuapp.com/'
 const SEARCH = 's';
 const TITLE = 't';
 const MOVIE_ID = 'i';
@@ -62,14 +63,6 @@ const NavBar = () => {
 	);
 };
 
-/*const MovieList = props => {
-	return (
-		<div>
-			<CardDeck className='movieList'>{props.children}</CardDeck>
-		</div>
-	);
-};*/
-
 class App extends Component {
 	constructor(props) {
 		super(props);
@@ -82,15 +75,14 @@ class App extends Component {
 		};
 	}
 
-	getSearchResults = async (url, method, searchTerm) => {
+	getSearchResults = async (method, searchTerm) => {
 		this.setState({ isLoading: true, searchTerm: searchTerm });
 		try {
 			let response = await fetch(
-				`${url}&${method}=${searchTerm}&${TYPE_MOVIE}&page=1`
+				`${API_URL}?apikey=${API_KEY}&${method}=${searchTerm}&${TYPE_MOVIE}&page=1`
 			);
 			let data = await response.json();
 			this.setState({ searchResults: data.Search, isLoading: false });
-			console.log('estado App:', this.state);
 		} catch (error) {
 			this.setState({
 				isLoading: false,
@@ -100,7 +92,10 @@ class App extends Component {
 		}
 	};
 
-	// onMovieSelect={selectedMovie => {this.setState({ selectedMovie });}}
+	// onMovieSelect={selectedMovie => {
+	//	this.setState({ selectedMovie });
+	//	console.log('PELICULA SELECCIONADA', this.state.selectedMovie);
+	//}}
 
 	render() {
 		const { isLoading, searchTerm, searchResults, error } = this.state;
@@ -114,7 +109,7 @@ class App extends Component {
 					<section id='search'>
 						<SearchBar
 							onSearchTermChange={term =>
-								this.getSearchResults(API_URL, SEARCH, term)
+								this.getSearchResults(SEARCH, term)
 							}
 						/>
 					</section>
